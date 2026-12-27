@@ -1,25 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Sans, Manrope } from "next/font/google";
 import Script from "next/script";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WebMcpRegistrar } from "@/components/WebMcpRegistrar";
 import { SITE_CONFIG } from "@/config/site";
 import "./globals.css";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -49,7 +34,7 @@ export default function RootLayout({
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
   return (
-    <html lang="en" className={`${manrope.variable} ${dmSans.variable}`}>
+    <html lang="en">
       <body className="flex min-h-screen flex-col bg-[#FAF8F5] text-[#0F2537] antialiased selection:bg-[#0F2537] selection:text-[#FAF8F5]">
         {gaId && (
           <>
