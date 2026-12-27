@@ -11,6 +11,8 @@ const CATEGORIES: Array<"All" | BlogPost["category"]> = [
   "All",
   "Roofing",
   "Remodeling",
+  "HVAC",
+  "Exterior",
   "Budgeting",
   "DIY vs. Pro",
 ];
