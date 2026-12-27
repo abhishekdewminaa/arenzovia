@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { getRelatedCalculators } from "@/data/calculators";
+import { getStateLocalGuide } from "@/data/state-local-guides";
 import { US_STATES } from "@/data/states";
 import { formatCurrency, formatUnitPrice } from "@/lib/pricing";
 import { CalculatorConfig, StatePricingData } from "@/types/calculator";
@@ -24,6 +25,8 @@ interface CalculatorPageViewProps {
 export function CalculatorPageView({ config, stateData }: CalculatorPageViewProps) {
   const related = getRelatedCalculators(config.relatedSlugs);
   const multiplier = stateData ? stateData.multiplier : 1.0;
+  const localGuide = getStateLocalGuide(stateData?.slug);
+  const displayFaqs = localGuide ? [...localGuide.stateFaqs, ...config.faqs] : config.faqs;
 
   const headingTitle = stateData
     ? `${config.shortTitle} Cost Calculator in ${stateData.name} (${SITE_CONFIG.pricingYear} Prices)`
@@ -312,18 +315,91 @@ export function CalculatorPageView({ config, stateData }: CalculatorPageViewProp
         </p>
       </section>
 
+      {/* State-Specific Local Planning & Building Code Guide (Top 10 Indexed States) */}
+      {stateData && localGuide && (
+        <section className="mt-10 border border-[#E5E1D8] bg-white p-6 sm:p-8">
+          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#C84B17]">
+            {stateData.name} Local Cost &amp; Code Guide ({SITE_CONFIG.pricingYear})
+          </span>
+          <h2 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-[#102A43]">
+            {localGuide.headline}
+          </h2>
+
+          <div className="mt-5 grid gap-6 md:grid-cols-2">
+            <div className="border border-[#EDEAE3] bg-[#FAF9F6] p-5">
+              <h3 className="font-serif text-base font-bold text-[#102A43]">
+                Weather, Climate &amp; Building Codes
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#334E68]">
+                {localGuide.weatherAndCode}
+              </p>
+            </div>
+            <div className="border border-[#EDEAE3] bg-[#FAF9F6] p-5">
+              <h3 className="font-serif text-base font-bold text-[#102A43]">
+                Permits &amp; Contractor Licensing
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#334E68]">
+                {localGuide.permitAndLicensing}
+              </p>
+            </div>
+            <div className="border border-[#EDEAE3] bg-[#FAF9F6] p-5">
+              <h3 className="font-serif text-base font-bold text-[#102A43]">
+                Most Popular Materials in {stateData.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#334E68]">
+                {localGuide.popularMaterials}
+              </p>
+            </div>
+            <div className="border border-[#EDEAE3] bg-[#FAF9F6] p-5">
+              <h3 className="font-serif text-base font-bold text-[#102A43]">
+                Best Season to Book in {stateData.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#334E68]">
+                {localGuide.seasonalTiming}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <h3 className="font-serif text-base font-bold text-[#102A43]">
+              Major {stateData.name} Metro Cost Differences
+            </h3>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {localGuide.majorMetros.map((m) => (
+                <div key={m.metro} className="border border-[#EDEAE3] bg-white p-4">
+                  <div className="text-sm font-bold text-[#102A43]">{m.metro}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-[#486581]">{m.costNote}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-6 border-t border-[#EDEAE3] pt-5">
+            <h3 className="font-serif text-base font-bold text-[#102A43]">
+              {stateData.name} Homeowner Hiring Checklist
+            </h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#334E68]">
+              {localGuide.localTips.map((tip, i) => (
+                <li key={i}>{tip}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <AdSlot position="pre-faq" />
 
-      {/* 5 Practical FAQs */}
+      {/* Practical FAQs (includes State-Specific FAQs on top-10 state pages) */}
       <section className="mt-10 border border-[#E5E1D8] bg-white p-6 sm:p-8">
         <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1B5E4A]">
           Homeowner Q&amp;A
         </span>
         <h2 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-[#102A43]">
-          Frequently Asked Questions — {config.shortTitle} (2027)
+          Frequently Asked Questions — {config.shortTitle}
+          {stateData ? ` in ${stateData.name}` : ""} (2027)
         </h2>
         <div className="mt-5 divide-y divide-[#EDEAE3]">
-          {config.faqs.map((faq) => (
+          {displayFaqs.map((faq) => (
             <details key={faq.question} className="group py-4" open>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#102A43] sm:text-base">
                 {faq.question}

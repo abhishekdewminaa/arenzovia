@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from "@/config/site";
+import { getStateLocalGuide } from "@/data/state-local-guides";
 import { CalculatorConfig, StatePricingData } from "@/types/calculator";
 
 interface JsonLdProps {
@@ -15,6 +16,11 @@ export function CalculatorJsonLd({ config, stateData }: JsonLdProps) {
     ? `${config.shortTitle} Cost Calculator in ${stateData.name} (${SITE_CONFIG.pricingYear})`
     : config.title;
 
+  const localGuide = getStateLocalGuide(stateData?.slug);
+  const localizedDescription = stateData
+    ? `Calculate ${SITE_CONFIG.pricingYear} ${config.shortTitle.toLowerCase()} costs in ${stateData.name} (${stateData.exampleCity} & statewide) with a ${stateData.multiplier.toFixed(2)}x labor index. Typical permits: ${stateData.permitRange}.`
+    : config.metaDescription;
+
   const webAppSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -27,7 +33,7 @@ export function CalculatorJsonLd({ config, stateData }: JsonLdProps) {
       price: "0",
       priceCurrency: "USD",
     },
-    description: config.metaDescription,
+    description: localizedDescription,
     publisher: {
       "@type": "Organization",
       name: SITE_CONFIG.name,
@@ -35,10 +41,12 @@ export function CalculatorJsonLd({ config, stateData }: JsonLdProps) {
     },
   };
 
+  const mergedFaqs = localGuide ? [...localGuide.stateFaqs, ...config.faqs] : config.faqs;
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: config.faqs.map((faq) => ({
+    mainEntity: mergedFaqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {
