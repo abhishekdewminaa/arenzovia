@@ -10,6 +10,21 @@ import fenceCost2027 from "./blog/fence-installation-cost-per-foot-2027";
 import paintingCost2027 from "./blog/interior-painting-cost-2027";
 import deckCost2027 from "./blog/deck-building-cost-2027";
 import contingencyGuide from "./blog/home-renovation-contingency-budget-guide";
+import metalVsAsphalt from "./blog/metal-roof-vs-asphalt-shingles-cost-2027";
+import roofRepairVsReplace from "./blog/roof-repair-vs-replacement-cost-guide";
+import roofingSquare from "./blog/roofing-square-cost-explained-2027";
+import smallKitchen from "./blog/small-kitchen-remodel-cost-2027";
+import cabinetRefacing from "./blog/cabinet-refacing-vs-replacement-cost-2027";
+import walkInShower from "./blog/walk-in-shower-conversion-cost-2027";
+import countertopCost from "./blog/countertop-cost-per-sq-ft-2027";
+import acUnitSize from "./blog/what-size-ac-unit-do-i-need-tonnage-guide";
+import miniSplitCost from "./blog/ductless-mini-split-cost-2027";
+import waterHeaterCost from "./blog/water-heater-replacement-cost-2027";
+import sidingComparison from "./blog/vinyl-siding-vs-fiber-cement-cost-2027";
+import windowCost from "./blog/window-replacement-cost-2027";
+import drivewayCost from "./blog/driveway-replacement-cost-2027-asphalt-vs-concrete";
+import flooringCost from "./blog/flooring-replacement-cost-2027-lvp-vs-hardwood";
+import permitCosts from "./blog/home-remodeling-permit-costs-guide-2027";
 
 export const SEED_BLOG_POSTS: BlogPost[] = [
   roofCost2027,
@@ -22,6 +37,21 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
   paintingCost2027,
   deckCost2027,
   contingencyGuide,
+  metalVsAsphalt,
+  roofRepairVsReplace,
+  roofingSquare,
+  smallKitchen,
+  cabinetRefacing,
+  walkInShower,
+  countertopCost,
+  acUnitSize,
+  miniSplitCost,
+  waterHeaterCost,
+  sidingComparison,
+  windowCost,
+  drivewayCost,
+  flooringCost,
+  permitCosts,
 ];
 
 export function getSeedBlogPostBySlug(slug: string): BlogPost | undefined {
