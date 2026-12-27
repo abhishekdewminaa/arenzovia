@@ -46,9 +46,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
   return (
     <html lang="en" className={`${manrope.variable} ${dmSans.variable}`}>
       <body className="flex min-h-screen flex-col bg-[#FAF8F5] text-[#0F2537] antialiased selection:bg-[#0F2537] selection:text-[#FAF8F5]">
+        {gaId && (
+          <>
+            <Script
+              id="google-analytics-src"
+              strategy="afterInteractive"
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            />
+            <Script id="google-analytics-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaId}');`}
+            </Script>
+          </>
+        )}
         {SITE_CONFIG.adsenseClient && (
           <Script
             id="google-adsense"
