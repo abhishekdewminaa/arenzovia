@@ -7,6 +7,7 @@ import {
   Info,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { SEED_BLOG_POSTS } from "@/data/blog-posts";
 import { getRelatedCalculators } from "@/data/calculators";
 import { getStateLocalGuide } from "@/data/state-local-guides";
 import { US_STATES } from "@/data/states";
@@ -24,6 +25,9 @@ interface CalculatorPageViewProps {
 
 export function CalculatorPageView({ config, stateData }: CalculatorPageViewProps) {
   const related = getRelatedCalculators(config.relatedSlugs);
+  const relatedGuides = SEED_BLOG_POSTS.filter(
+    (p) => p.relatedCalculatorSlug === config.slug
+  ).slice(0, 4);
   const multiplier = stateData ? stateData.multiplier : 1.0;
   const localGuide = getStateLocalGuide(stateData?.slug);
   const displayFaqs = localGuide ? [...localGuide.stateFaqs, ...config.faqs] : config.faqs;
@@ -442,6 +446,52 @@ export function CalculatorPageView({ config, stateData }: CalculatorPageViewProp
                 className="rounded-xs border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2 text-xs font-semibold text-[#111827] transition-colors hover:border-[#111827] hover:bg-white hover:text-[#C84B17]"
               >
                 {st.name} ({st.multiplier.toFixed(2)}×)
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Related 2027 Homeowner Guides (Calculator -> Blog Internal Linking) */}
+      {relatedGuides.length > 0 && (
+        <section className="mt-10 border border-[#E5E1D8] bg-white p-6 sm:p-8">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#C84B17]">
+                In-Depth Cost Guides
+              </span>
+              <h2 className="mt-1 font-serif text-xl font-semibold tracking-tight text-[#102A43]">
+                Related 2027 {config.shortTitle} Guides
+              </h2>
+            </div>
+            <Link
+              href="/blog/"
+              className="text-xs font-bold uppercase tracking-[0.08em] text-[#1B5E4A] hover:underline"
+            >
+              View All 25 Guides →
+            </Link>
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {relatedGuides.map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/blog/${guide.slug}/`}
+                className="group flex flex-col justify-between border border-[#EDEAE3] bg-[#FAF9F6] p-4 transition-colors hover:border-[#102A43] hover:bg-white"
+              >
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#627D98]">
+                    {guide.category} · {guide.readTime}
+                  </span>
+                  <h3 className="mt-1 font-serif text-base font-semibold text-[#102A43] group-hover:text-[#C84B17]">
+                    {guide.title}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#486581]">
+                    {guide.excerpt}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#1B5E4A]">
+                  Read Guide <ArrowRight className="h-3.5 w-3.5" />
+                </span>
               </Link>
             ))}
           </div>
