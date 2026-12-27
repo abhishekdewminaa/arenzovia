@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-paper: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-tint: #f3f1ec;
+  --ink-navy: #0f2537;
+  --ink-body: #334e68;
+  --ink-muted: #627d98;
+  --accent-forest: #1b5e4a;
+  --accent-terracotta: #d95d24;
+  --border-hairline: #e5e1d8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Editorial Range Slider */
+input[type="range"].editorial-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #dedad0;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].editorial-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0f2537;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 37, 55, 0.3);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type="range"].editorial-range::-webkit-slider-thumb:hover {
+  background: #d95d24;
+  transform: scale(1.08);
+}
+
+input[type="range"].editorial-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0f2537;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 37, 55, 0.3);
+  cursor: pointer;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f2537 !important;
+  }
+  #estimate-receipt {
+    background: #ffffff !important;
+    color: #0f2537 !important;
+    border: 2px solid #0f2537 !important;
+    box-shadow: none !important;
+  }
+}
