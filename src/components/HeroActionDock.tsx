@@ -82,6 +82,11 @@ export function HeroActionDock() {
       <form
         onSubmit={handleSubmit}
         aria-label="Unified project cost and classifieds search"
+        {...({
+          toolname: "estimate_home_project_cost",
+          tooldescription:
+            "Search 2027 US home repair cost calculators or local classifieds by project type and US state.",
+        } as Record<string, string>)}
         className="grid gap-4 border-b-2 border-[#111827] pb-4 lg:grid-cols-12 lg:items-end"
       >
         <div className="relative lg:col-span-7">

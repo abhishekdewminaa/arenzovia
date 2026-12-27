@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "name": "arenzovia",
+  "display_name": "Arenzovia 2027 US Home Cost Index & Local Classifieds",
+  "version": "1.0.0",
+  "description": "Itemized 2027 US home repair and remodeling cost calculators across 15 project categories and 50 US states, plus a local contractor and surplus building materials classifieds marketplace.",
+  "homepage": "https://arenzovia.com/",
+  "documentation": "https://arenzovia.com/llms.txt",
+  "contact": {
+    "email": "hello@arenzovia.com",
+    "url": "https://arenzovia.com/contact/"
+  },
+  "endpoint": "https://arenzovia.com/",
+  "transport": "webmcp",
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": false
+  },
+  "tools": [
+    {
+      "name": "estimate_home_project_cost",
+      "description": "Calculate a 2027 US home repair or remodeling cost range by project slug, size, material tier, and US state multiplier.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_slug": { "type": "string", "description": "Calculator slug such as roof-replacement-cost-calculator" },
+          "size": { "type": "number", "description": "Project size in sq ft, linear ft, or unit count" },
+          "state_slug": { "type": "string", "description": "US state slug such as texas or california" },
+          "is_diy": { "type": "boolean", "description": "Whether to calculate DIY material-only cost" }
+        },
+        "required": ["project_slug"]
+      }
+    },
+    {
+      "name": "search_local_classifieds",
+      "description": "Search approved US home repair contractor ads, homeowner job posts, and surplus building materials by state and category.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state_slug": { "type": "string" },
+          "category_slug": { "type": "string" }
+        }
+      }
+    }
+  ]
+}

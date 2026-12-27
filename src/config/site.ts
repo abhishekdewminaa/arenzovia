@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
     "Free, itemized 2027 US home repair and remodeling cost calculators with regional labor multipliers, DIY vs. Pro comparisons, and transparent material-to-labor breakdowns.",
   pricingYear: 2027,
   lastUpdatedDisplay: "2027 US Pricing",
-  lastUpdatedIso: "2027-01-15",
+  lastUpdatedIso: "2026-12-27",
   contactEmail: "hello@arenzovia.com",
   /**
    * Phase 2 Programmatic SEO Toggle:

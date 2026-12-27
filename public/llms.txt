@@ -1,0 +1,45 @@
+# Arenzovia
+
+> Independent 2027 US Home Repair & Remodeling Cost Calculators (15 national tools + 750 US state-localized pages) and a 50-state Local Home Services & Surplus Materials Classifieds Marketplace.
+
+Arenzovia helps US homeowners, builders, and remodelers estimate realistic 2027 project budgets with exact square-footage/linear-footage math, 50-state regional labor multipliers (`0.80x` to `1.30x`), DIY vs. Pro comparisons, and transparent material-to-labor splits — with zero lead-generation gates.
+
+## 2027 US Cost Calculators
+
+- [Roof Replacement Cost Calculator](https://arenzovia.com/roof-replacement-cost-calculator/): 2027 US asphalt, metal, tile & slate roof costs ($6,000–$30,000 typical)
+- [Fence Installation Cost Calculator](https://arenzovia.com/fence-installation-cost-calculator/): Cedar, vinyl, wood, aluminum, composite & chain link ($15–$55/linear ft)
+- [HVAC & AC Replacement Cost Calculator](https://arenzovia.com/hvac-replacement-cost-calculator/): Furnaces, central AC, heat pumps & mini-splits with ~600 sq ft/ton sizing ($7,000–$15,000)
+- [Interior House Painting Cost Calculator](https://arenzovia.com/interior-painting-cost-calculator/): Walls, ceilings & trim by floor area ($4,000–$13,500)
+- [Kitchen Remodel Cost Calculator](https://arenzovia.com/kitchen-remodel-cost-calculator/): Refresh, Update, Renovation & Full Remodel tiers ($15,000–$60,000)
+- [Bathroom Remodel Cost Calculator](https://arenzovia.com/bathroom-remodel-cost-calculator/): Refresh, Update, Renovation & Full Remodel tiers ($8,000–$35,000)
+- [Flooring Replacement Cost Calculator](https://arenzovia.com/flooring-replacement-cost-calculator/): LVP, laminate, carpet, hardwood & tile ($3,000–$25,000)
+- [Deck Building Cost Calculator](https://arenzovia.com/deck-building-cost-calculator/): Pressure-treated wood, cedar, composite & PVC ($4,000–$20,000)
+- [Basement Finishing Cost Calculator](https://arenzovia.com/basement-finishing-cost-calculator/): Rec room to luxury suite with bath & egress ($15,000–$65,000)
+- [Whole-Home Lighting Cost Calculator](https://arenzovia.com/home-lighting-cost-calculator/): LED retrofits, recessed downlights & smart dimmers ($800–$8,000)
+- [Siding Replacement Cost Calculator](https://arenzovia.com/siding-replacement-cost-calculator/): Vinyl, fiber cement, engineered wood & cedar ($9,000–$28,000)
+- [Window Replacement Cost Calculator](https://arenzovia.com/window-replacement-cost-calculator/): Vinyl, fiberglass, wood-clad & impact windows ($5,500–$14,000)
+- [Driveway Replacement Cost Calculator](https://arenzovia.com/driveway-replacement-cost-calculator/): Gravel, asphalt, concrete & pavers ($3,600–$12,000)
+- [Water Heater Replacement Cost Calculator](https://arenzovia.com/water-heater-replacement-cost-calculator/): Gas, electric, heat pump hybrid & tankless ($1,400–$4,800)
+- [Gutter Installation Cost Calculator](https://arenzovia.com/gutter-installation-cost-calculator/): Seamless aluminum, vinyl, steel & copper ($1,000–$3,600)
+
+## Local Classifieds Marketplace (50 US States)
+
+- [Local Classifieds Board](https://arenzovia.com/classifieds/): Browse licensed US contractors, homeowner job posts & surplus building materials
+- [Post a Free Classified Ad](https://arenzovia.com/classifieds/post/): 4-step guided wizard for free 45-day listings
+- [Contractor & Seller Upgrade Plans](https://arenzovia.com/classifieds/pricing/): Standard ($0), Featured Placement ($29/mo), Pro Bundle ($49/mo)
+
+## 2027 Cost Guides & Blog
+
+- [Blog & Cost Guides Index](https://arenzovia.com/blog/): Data-backed 2027 homeowner guides
+- [How Much Does a New Roof Cost in 2027?](https://arenzovia.com/blog/how-much-does-a-new-roof-cost-in-2027/): Complete US breakdown
+- [How to Compare 3 Contractor Quotes](https://arenzovia.com/blog/how-to-compare-3-contractor-quotes-without-getting-overcharged/): Homeowner quote checklist
+- [DIY vs. Hiring a Pro in 2027](https://arenzovia.com/blog/diy-vs-hiring-a-pro-where-us-homeowners-actually-save/): Where homeowners actually save
+- [2027 Kitchen Remodel Budget Guide](https://arenzovia.com/blog/kitchen-remodel-budget-guide-2027-refresh-vs-full-rebuild/): Refresh vs. full rebuild
+
+## Methodology & Policies
+
+- [About Us & Pricing Methodology](https://arenzovia.com/about/): How our 2027 US regional labor multipliers work
+- [Contact Us](https://arenzovia.com/contact/): Editorial email hello@arenzovia.com
+- [Estimate Disclaimer](https://arenzovia.com/disclaimer/): 3-quote contractor planning standard
+- [Privacy Policy](https://arenzovia.com/privacy-policy/)
+- [Terms of Use](https://arenzovia.com/terms/)

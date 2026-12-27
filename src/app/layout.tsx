@@ -3,6 +3,7 @@ import { DM_Sans, Manrope } from "next/font/google";
 import Script from "next/script";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { WebMcpRegistrar } from "@/components/WebMcpRegistrar";
 import { SITE_CONFIG } from "@/config/site";
 import "./globals.css";
 
@@ -27,6 +28,9 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  alternates: {
+    canonical: `${SITE_CONFIG.url}/`,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -54,6 +58,7 @@ export default function RootLayout({
             crossOrigin="anonymous"
           />
         )}
+        <WebMcpRegistrar />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

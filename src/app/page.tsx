@@ -1,8 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroActionDock } from "@/components/HeroActionDock";
 import { HomeDirectory } from "@/components/HomeDirectory";
+import { SITE_CONFIG } from "@/config/site";
 import { ALL_CALCULATORS, getCalculatorBySlug } from "@/data/calculators";
 import { REGION_TIERS } from "@/data/states";
+
+export const metadata: Metadata = {
+  title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+  description: SITE_CONFIG.description,
+  alternates: {
+    canonical: `${SITE_CONFIG.url}/`,
+  },
+};
 
 const FEATURED_PROJECTS = [
   {
@@ -33,8 +43,75 @@ export default function HomePage() {
     return calc ? { ...item, calc } : null;
   }).filter((x): x is NonNullable<typeof x> => Boolean(x));
 
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_CONFIG.url}/#organization`,
+        name: SITE_CONFIG.name,
+        url: `${SITE_CONFIG.url}/`,
+        logo: `${SITE_CONFIG.url}/images/hero-renovation.jpg`,
+        email: SITE_CONFIG.contactEmail,
+        description: SITE_CONFIG.description,
+        sameAs: ["https://github.com/abhishekdewminaa/arenzovia"],
+        contactPoint: {
+          "@type": "ContactPoint",
+          email: SITE_CONFIG.contactEmail,
+          contactType: "customer support",
+          areaServed: "US",
+          availableLanguage: "English",
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_CONFIG.url}/#website`,
+        url: `${SITE_CONFIG.url}/`,
+        name: SITE_CONFIG.name,
+        publisher: { "@id": `${SITE_CONFIG.url}/#organization` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${SITE_CONFIG.url}/?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "OfferCatalog",
+        name: "2027 US Home Repair & Remodeling Cost Calculators & Marketplace",
+        url: `${SITE_CONFIG.url}/`,
+        itemListElement: [
+          {
+            "@type": "Offer",
+            name: "Standard 45-Day Classified Listing",
+            price: "0",
+            priceCurrency: "USD",
+            url: `${SITE_CONFIG.url}/classifieds/post/`,
+          },
+          {
+            "@type": "Offer",
+            name: "Featured Classified Placement",
+            price: "29",
+            priceCurrency: "USD",
+            url: `${SITE_CONFIG.url}/classifieds/pricing/`,
+          },
+          {
+            "@type": "Offer",
+            name: "Pro Bundle (Featured + Verified License)",
+            price: "49",
+            priceCurrency: "USD",
+            url: `${SITE_CONFIG.url}/classifieds/pricing/`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="w-full pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       {/* PATTERN 1 (FRANKLIN AZZI STYLE): OVERSIZED ARCHITECTURAL SEARCH MASTHEAD */}
       <section aria-label="Search Masthead" className="w-full bg-[#FAF8F5] px-6 pb-10 pt-10 lg:px-12 lg:pt-14 xl:px-16">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">

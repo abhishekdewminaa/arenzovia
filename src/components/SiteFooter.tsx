@@ -129,7 +129,16 @@ export function SiteFooter() {
             © {SITE_CONFIG.pricingYear} {SITE_CONFIG.name} ({SITE_CONFIG.domain}). All rights
             reserved.
           </p>
-          <p>Independent US Cost Research · Updated {SITE_CONFIG.lastUpdatedDisplay}</p>
+          <p>
+            Editorial Contact:{" "}
+            <a
+              href={`mailto:${SITE_CONFIG.contactEmail}`}
+              className="font-semibold text-[#0F2537] hover:underline"
+            >
+              {SITE_CONFIG.contactEmail}
+            </a>{" "}
+            · Updated {SITE_CONFIG.lastUpdatedDisplay}
+          </p>
         </div>
       </div>
     </footer>
