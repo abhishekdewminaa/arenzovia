@@ -43,17 +43,35 @@ export default async function BlogArticlePage({
   if (!post) notFound();
 
   const relatedCalc = getCalculatorBySlug(post.relatedCalculatorSlug);
+  const authorName = post.author ?? SITE_CONFIG.editorialAuthor;
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
     datePublished: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
+    mainEntityOfPage: `${SITE_CONFIG.url}/blog/${post.slug}/`,
+    ...(post.coverImage ? { image: `${SITE_CONFIG.url}${post.coverImage}` } : {}),
+    author: {
+      "@type": "Organization",
+      name: authorName,
+      url: `${SITE_CONFIG.url}/about/`,
+    },
     publisher: {
       "@type": "Organization",
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.url,
     },
+  };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_CONFIG.url}/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_CONFIG.url}/blog/` },
+      { "@type": "ListItem", position: 3, name: post.title, item: `${SITE_CONFIG.url}/blog/${post.slug}/` },
+    ],
   };
 
   return (
@@ -61,6 +79,10 @@ export default async function BlogArticlePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#6B7280]">
@@ -84,6 +106,15 @@ export default async function BlogArticlePage({
             {post.title}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-[#4B5563]">{post.excerpt}</p>
+          <p className="mt-3 text-xs text-[#6B7280]">
+            By <strong className="font-semibold text-[#111827]">{authorName}</strong> · Published{" "}
+            <time dateTime={post.publishedAt}>{post.publishedAt}</time>
+            {post.updatedAt && post.updatedAt !== post.publishedAt && (
+              <>
+                {" "}· Updated <time dateTime={post.updatedAt}>{post.updatedAt}</time>
+              </>
+            )}
+          </p>
 
           {post.coverImage && (
             <div className="mt-8 overflow-hidden border border-[#E2DDD5] bg-[#EAE6DD]">

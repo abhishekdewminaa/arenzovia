@@ -70,12 +70,6 @@ export function BlogIndexClient() {
             aria-label="Search blog guides"
             className="w-full rounded-xs border border-[#D8D3C8] bg-white px-3.5 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#111827] focus:outline-none sm:w-56"
           />
-          <Link
-            href="/blog/publish/"
-            className="rounded-xs bg-[#C84B17] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#A93D10]"
-          >
-            Upload Blog Post
-          </Link>
         </div>
       </div>
 

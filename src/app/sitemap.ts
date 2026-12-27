@@ -54,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...SEED_BLOG_POSTS.map((post) => ({
       url: `${SITE_CONFIG.url}/blog/${post.slug}/`,
-      lastModified,
+      lastModified: new Date(post.updatedAt ?? post.publishedAt),
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),
@@ -69,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const stateRoutes: MetadataRoute.Sitemap = SITE_CONFIG.enableStatePages
     ? ALL_CALCULATORS.flatMap((calc) =>
-        US_STATES.map((state) => ({
+        US_STATES.filter((state) => SITE_CONFIG.indexedStateSlugs.includes(state.slug)).map((state) => ({
           url: `${SITE_CONFIG.url}/${calc.slug}/${state.slug}/`,
           lastModified,
           changeFrequency: "monthly" as const,

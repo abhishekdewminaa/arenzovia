@@ -30,10 +30,13 @@ export async function generateMetadata({
   const description = `Calculate ${SITE_CONFIG.pricingYear} ${config.shortTitle.toLowerCase()} costs in ${stateData.name} (${stateData.exampleCity} & statewide) with a ${stateData.multiplier.toFixed(2)}× labor index. Typical permits: ${stateData.permitRange}.`;
   const canonical = `${SITE_CONFIG.url}/${config.slug}/${stateData.slug}/`;
 
+  const indexable = SITE_CONFIG.indexedStateSlugs.includes(stateData.slug);
+
   return {
     title,
     description,
     alternates: { canonical },
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       title,
       description,

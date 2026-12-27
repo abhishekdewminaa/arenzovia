@@ -58,7 +58,7 @@ export function CalculatorPageView({ config, stateData }: CalculatorPageViewProp
         <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold uppercase tracking-[0.14em]">
           <span className="text-[#1B5E4A]">{config.category} Cost Guide</span>
           <span className="text-[#BCCCDC]">·</span>
-          <span className="text-[#627D98]">Verified {SITE_CONFIG.lastUpdatedDisplay}</span>
+          <span className="text-[#627D98]">{SITE_CONFIG.lastUpdatedDisplay}</span>
           {stateData && (
             <>
               <span className="text-[#BCCCDC]">·</span>
@@ -81,10 +81,17 @@ export function CalculatorPageView({ config, stateData }: CalculatorPageViewProp
         {/* Editorial Byline & Standards Strip */}
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#627D98]">
           <span>
-            By <strong className="font-semibold text-[#102A43]">Arenzovia Cost Research</strong>
+            By <strong className="font-semibold text-[#102A43]">{SITE_CONFIG.editorialAuthor}</strong>
           </span>
           <span aria-hidden="true">·</span>
-          <span>Independent US Data — No Lead-Gen Sales</span>
+          <span>
+            Last updated{" "}
+            <time dateTime={SITE_CONFIG.lastUpdatedIso}>
+              {new Date(SITE_CONFIG.lastUpdatedIso + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+            </time>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>{SITE_CONFIG.pricingBasisNote}</span>
           <span aria-hidden="true">·</span>
           <Link href="/about/" className="font-semibold text-[#1B5E4A] hover:underline">
             Methodology

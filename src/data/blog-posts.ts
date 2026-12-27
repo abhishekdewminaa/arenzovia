@@ -7,7 +7,7 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     excerpt:
       "National 2027 installed pricing for architectural asphalt shingles, standing seam metal, tile, and slate — plus how tear-off, decking repair, and regional labor rates change your final bid.",
     category: "Roofing",
-    publishedAt: "2027-01-04",
+    publishedAt: "2026-12-20",
     readTime: "6 min read",
     coverImage: "/images/feat-roofing.jpg",
     relatedCalculatorSlug: "roof-replacement-cost-calculator",
@@ -32,7 +32,7 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     excerpt:
       "A practical homeowner checklist for comparing apples-to-apples contractor bids, spotting missing permit or disposal line items, and using regional labor multipliers to verify fair pricing.",
     category: "Budgeting",
-    publishedAt: "2027-01-08",
+    publishedAt: "2026-12-22",
     readTime: "5 min read",
     coverImage: "/images/hero-renovation.jpg",
     relatedCalculatorSlug: "kitchen-remodel-cost-calculator",
@@ -57,7 +57,7 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Interior painting can save 70%+ when done yourself, while HVAC and steep roofing carry warranty and safety risks. Here is the honest 2027 labor-savings breakdown by project.",
     category: "DIY vs. Pro",
-    publishedAt: "2027-01-12",
+    publishedAt: "2026-12-24",
     readTime: "5 min read",
     coverImage: "/images/feat-fence.jpg",
     relatedCalculatorSlug: "interior-painting-cost-calculator",
@@ -82,7 +82,7 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Understand the four clear US kitchen budget tiers—Refresh, Update, Same-Layout Renovation, and Full Structural Remodel—and where your remodeling dollars deliver the highest resale ROI.",
     category: "Remodeling",
-    publishedAt: "2027-01-15",
+    publishedAt: "2026-12-26",
     readTime: "6 min read",
     coverImage: "/images/feat-kitchen.jpg",
     relatedCalculatorSlug: "kitchen-remodel-cost-calculator",
