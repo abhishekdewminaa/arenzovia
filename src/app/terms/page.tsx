@@ -18,7 +18,7 @@ export default function TermsPage() {
           Terms of Use
         </h1>
         <p className="mt-2 text-xs text-[#627D98]">
-          Effective Date: January 1, {SITE_CONFIG.pricingYear} · {SITE_CONFIG.domain}
+          Effective Date: December 27, 2026 · {SITE_CONFIG.domain}
         </p>
 
         <div className="mt-6 space-y-5 text-sm leading-relaxed text-[#334E68]">
@@ -64,6 +64,49 @@ export default function TermsPage() {
               {SITE_CONFIG.domain} are owned by {SITE_CONFIG.name}. You may print or copy individual
               estimate summaries for personal home-project budgeting, but automated scraping or
               bulk republication without written permission is prohibited.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-serif text-lg font-semibold text-[#102A43]">
+              5. Local Classifieds Marketplace &amp; User Content
+            </h2>
+            <p className="mt-1.5">
+              Users who submit contractor ads, homeowner project requests, or surplus material
+              listings on {SITE_CONFIG.domain}/classifieds/ represent that all listing details,
+              pricing, licenses, and photos are accurate and lawful. Spam, misleading claims,
+              counterfeit goods, and prohibited services are strictly forbidden. All listings are
+              subject to moderation and may be edited or removed at our sole discretion.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-serif text-lg font-semibold text-[#102A43]">
+              6. No Agency, Endorsement, or Transaction Liability
+            </h2>
+            <p className="mt-1.5">
+              {SITE_CONFIG.name} operates as an informational publisher and local listing board
+              only. We do not perform contracting work, handle escrow payments, or guarantee the
+              licensing, insurance, or workmanship of any third-party contractor or seller. Always
+              verify active state licenses, insurance certificates, and written contracts directly
+              before paying for work or materials.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-serif text-lg font-semibold text-[#102A43]">
+              7. Changes &amp; Contact
+            </h2>
+            <p className="mt-1.5">
+              We may update these Terms of Use from time to time. Questions regarding these terms
+              may be sent to{" "}
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                className="font-semibold text-[#1B5E4A] hover:underline"
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>
+              .
             </p>
           </section>
         </div>

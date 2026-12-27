@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="mt-2 text-xs text-[#627D98]">
-          Effective Date: January 1, {SITE_CONFIG.pricingYear} · Applies to {SITE_CONFIG.domain}
+          Effective Date: December 27, 2026 · Applies to {SITE_CONFIG.domain}
         </p>
 
         <div className="mt-6 space-y-5 text-sm leading-relaxed text-[#334E68]">
@@ -29,8 +29,11 @@ export default function PrivacyPolicyPage() {
             <p className="mt-1.5">
               All calculators on {SITE_CONFIG.domain} run directly inside your browser. We do not
               require account registration, phone numbers, or street addresses to use our tools, and
-              we do not store your calculator inputs on our servers. If you email us directly at{" "}
-              {SITE_CONFIG.contactEmail}, we use your email address solely to reply to your inquiry.
+              we do not store your calculator inputs on our servers. If you submit a listing or
+              inquiry on our Local Classifieds Marketplace, we store the contact details, listing
+              text, and uploaded photos you choose to submit so buyers and sellers can connect. If
+              you email us directly at {SITE_CONFIG.contactEmail}, we use your email address solely
+              to reply to your inquiry.
             </p>
           </section>
 
@@ -45,9 +48,12 @@ export default function PrivacyPolicyPage() {
               on a user&apos;s prior visits to this website or other websites.
             </p>
             <p className="mt-2">
-              Google&apos;s use of advertising cookies enables it and its partners to serve ads to
-              users based on their visit to {SITE_CONFIG.domain} and/or other sites on the Internet.
-              You may opt out of personalized advertising at any time by visiting{" "}
+              <strong className="text-[#102A43]">Cookie Categories:</strong> We use (a){" "}
+              <em>Essential Cookies / Local Storage</em> to remember your cookie consent preference
+              and calculator state, (b) <em>Analytics Cookies</em> (Google Analytics 4) to measure
+              aggregate site traffic, and (c) <em>Advertising Cookies</em> (Google AdSense) when
+              active. You can choose &ldquo;Essential Only&rdquo; in our cookie banner or opt out of
+              personalized advertising at any time by visiting{" "}
               <a
                 href="https://www.google.com/settings/ads"
                 target="_blank"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WebMcpRegistrar } from "@/components/WebMcpRegistrar";
@@ -87,6 +88,7 @@ gtag('config', '${gaId}');`}
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <CookieConsentBanner />
       </body>
     </html>
   );
