@@ -51,7 +51,12 @@ export default function HomePage() {
         "@id": `${SITE_CONFIG.url}/#organization`,
         name: SITE_CONFIG.name,
         url: `${SITE_CONFIG.url}/`,
-        logo: `${SITE_CONFIG.url}/images/hero-renovation.jpg`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_CONFIG.url}/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
         email: SITE_CONFIG.contactEmail,
         description: SITE_CONFIG.description,
         sameAs: ["https://github.com/abhishekdewminaa/arenzovia"],
@@ -68,6 +73,7 @@ export default function HomePage() {
         "@id": `${SITE_CONFIG.url}/#website`,
         url: `${SITE_CONFIG.url}/`,
         name: SITE_CONFIG.name,
+        alternateName: ["Arenzovia.com", "Arenzovia US Home Cost Index"],
         publisher: { "@id": `${SITE_CONFIG.url}/#organization` },
         potentialAction: {
           "@type": "SearchAction",
