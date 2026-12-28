@@ -48,6 +48,9 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
     images: [`${SITE_CONFIG.url}/images/hero-renovation.jpg`],
   },
+  other: {
+    "p:domain_verify": "e059efd825cdcb92271a883ef459db29",
+  },
 };
 
 export default function RootLayout({
