@@ -72,6 +72,14 @@ export function SiteFooter() {
                   Interior House Painting Calculator
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/compare-contractor-quotes/"
+                  className="hover:text-[#D95D24] hover:underline"
+                >
+                  Compare 3 Contractor Quotes Tool
+                </Link>
+              </li>
             </ul>
           </div>
 

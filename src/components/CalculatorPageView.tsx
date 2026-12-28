@@ -15,6 +15,7 @@ import { formatCurrency, formatUnitPrice } from "@/lib/pricing";
 import { CalculatorConfig, StatePricingData } from "@/types/calculator";
 import { AdSlot } from "./AdSlot";
 import { CalculatorEngine } from "./CalculatorEngine";
+import { EmbedCalculatorBox } from "./EmbedCalculatorBox";
 import { CalculatorJsonLd } from "./JsonLd";
 import { LocalClassifiedsStrip } from "./LocalClassifiedsStrip";
 
@@ -496,6 +497,11 @@ export function CalculatorPageView({ config, stateData }: CalculatorPageViewProp
             ))}
           </div>
         </section>
+      )}
+
+      {/* Embeddable Widget Snippet for Backlinks (National Calculator Pages) */}
+      {!stateData && (
+        <EmbedCalculatorBox slug={config.slug} shortTitle={config.shortTitle} />
       )}
 
       {/* Related Calculators */}

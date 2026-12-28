@@ -52,6 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     },
+    {
+      url: `${SITE_CONFIG.url}/compare-contractor-quotes/`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    },
     ...SEED_BLOG_POSTS.map((post) => ({
       url: `${SITE_CONFIG.url}/blog/${post.slug}/`,
       lastModified: new Date(post.updatedAt ?? post.publishedAt),
