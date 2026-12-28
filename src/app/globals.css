@@ -24,6 +24,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (max-width: 640px) {
+  html {
+    font-size: 90%;
+  }
+}
+
 body {
   background-color: var(--bg-paper);
   color: var(--ink-navy);
