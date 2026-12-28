@@ -151,8 +151,67 @@ export function CalculatorEngine({ config, initialStateData }: CalculatorEngineP
       ? Math.max(1.5, Math.round((size / 600) * 2) / 2)
       : null;
 
+  const [activeScenario, setActiveScenario] = useState<"custom" | "budget" | "popular" | "premium">(
+    "popular"
+  );
+
+  function applyScenario(mode: "budget" | "popular" | "premium") {
+    setActiveScenario(mode);
+    const presets = config.sizePresets;
+    const mats = config.materials;
+    if (mode === "budget") {
+      setSize(presets[0]?.value ?? config.minSize);
+      setMaterialId(mats[0]?.id ?? config.defaultMaterialId);
+      setSelectedAddonIds([]);
+      setContingencyPct(10);
+    } else if (mode === "popular") {
+      setSize(config.defaultSize);
+      setMaterialId(config.defaultMaterialId);
+      setSelectedAddonIds(config.addons.filter((a) => a.defaultEnabled).map((a) => a.id));
+      setContingencyPct(10);
+    } else {
+      setSize(presets[presets.length - 1]?.value ?? config.maxSize);
+      setMaterialId(mats[mats.length - 1]?.id ?? config.defaultMaterialId);
+      setSelectedAddonIds(config.addons.map((a) => a.id));
+      setContingencyPct(15);
+    }
+  }
+
   return (
     <section aria-label="Interactive cost calculator" className="relative">
+      {/* Guided 1-Click Scenario Bar (Makes Exploring Effortless & Fun) */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xs border border-[#E2DDD5] bg-white px-5 py-3.5">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#486581]">
+          <span className="font-bold uppercase tracking-[0.12em] text-[#C84B17]">Quick Start:</span>
+          <span>Pick a typical US project or customize every detail below</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {(
+            [
+              { id: "budget", label: "Budget Starter" },
+              { id: "popular", label: "Most Popular US" },
+              { id: "premium", label: "Premium Upgrade" },
+            ] as const
+          ).map((item) => {
+            const isActive = activeScenario === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => applyScenario(item.id)}
+                className={`rounded-xs border px-3 py-1.5 text-xs font-bold transition-colors ${
+                  isActive
+                    ? "border-[#102A43] bg-[#102A43] text-white"
+                    : "border-[#D8D3C8] bg-[#FAF8F5] text-[#102A43] hover:border-[#C84B17] hover:text-[#C84B17]"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="grid gap-7 lg:grid-cols-12 lg:items-start">
         {/* LEFT COLUMN: ARCHITECTURAL PAPER INPUT SHEET */}
         <div className="space-y-6 rounded-xs border border-[#E2DDD5] bg-white p-6 sm:p-8 lg:col-span-7">
@@ -481,52 +540,52 @@ export function CalculatorEngine({ config, initialStateData }: CalculatorEngineP
           )}
         </div>
 
-        {/* RIGHT COLUMN: CRISP HERITAGE NAVY LEDGER CARD */}
+        {/* RIGHT COLUMN: WARM ARCHITECTURAL ESTIMATE LEDGER (MATCHES SITE THEME) */}
         <aside
           id="estimate-receipt"
-          className="rounded-xs border border-[#111827] border-t-[3px] border-t-[#C84B17] bg-[#111827] p-6 text-[#FAF8F5] lg:sticky lg:top-24 lg:col-span-5"
+          className="rounded-xs border border-[#D8D3C8] border-t-[3px] border-t-[#C84B17] bg-white p-6 text-[#0F2537] shadow-sm lg:sticky lg:top-24 lg:col-span-5"
         >
-          <div className="flex items-center justify-between border-b border-white/15 pb-3">
-            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4A039]">
+          <div className="flex items-center justify-between border-b border-[#EAE6DD] pb-3">
+            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#C84B17]">
               Arenzovia 2027 Estimate Ledger
             </span>
-            <span className="text-[11px] font-medium text-[#BCCCDC]">
+            <span className="rounded-xs border border-[#E2DDD5] bg-[#FAF8F5] px-2 py-0.5 text-[11px] font-semibold text-[#334E68]">
               {isDiy ? "DIY Materials" : "Pro Installed"}
             </span>
           </div>
 
           {/* Builder-Branded Print Header (Visible when filled) */}
           {(builderCompany.trim() || clientName.trim()) && (
-            <div className="mt-4 border border-white/15 bg-white/5 p-3 text-xs">
+            <div className="mt-4 border border-[#E2DDD5] bg-[#FAF8F5] p-3 text-xs">
               {builderCompany.trim() && (
-                <p className="font-bold text-white">
+                <p className="font-bold text-[#0F2537]">
                   Prepared by: {builderCompany.trim()}
                   {builderContact.trim() ? ` · ${builderContact.trim()}` : ""}
                 </p>
               )}
               {clientName.trim() && (
-                <p className="mt-0.5 text-[#D1D5DB]">Prepared for: {clientName.trim()}</p>
+                <p className="mt-0.5 text-[#486581]">Prepared for: {clientName.trim()}</p>
               )}
             </div>
           )}
 
-          <div className="mt-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9FB3C8]">
+          <div className="mt-4 rounded-xs border border-[#EAE6DD] bg-[#FAF8F5] p-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#627D98]">
               Estimated Total Range
             </p>
-            <div className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-white tabular-nums sm:text-[34px] sm:leading-tight">
+            <div className="mt-1 font-serif text-3xl font-bold tracking-tight text-[#0F2537] tabular-nums sm:text-[34px] sm:leading-tight">
               {formatCurrency(estimate.totalLow)} – {formatCurrency(estimate.totalHigh)}
             </div>
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[#D9E2EC]">
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[#334E68]">
               <span>
                 Most likely:{" "}
-                <strong className="font-semibold text-[#D4A039] tabular-nums">
+                <strong className="font-bold text-[#C84B17] tabular-nums">
                   {formatCurrency(estimate.midpoint)}
                 </strong>
               </span>
               <span>
                 Unit rate:{" "}
-                <strong className="font-semibold text-white tabular-nums">
+                <strong className="font-bold text-[#0F2537] tabular-nums">
                   {formatUnitPrice(estimate.perUnitLow)}–{formatUnitPrice(estimate.perUnitHigh)}/
                   {config.unitSingular}
                 </strong>
@@ -535,11 +594,11 @@ export function CalculatorEngine({ config, initialStateData }: CalculatorEngineP
           </div>
 
           {/* National Average Comparison */}
-          <div className="mt-4 flex items-center justify-between border-y border-white/15 py-2.5 text-xs">
-            <span className="text-[#BCCCDC]">vs. 2027 US National Baseline</span>
+          <div className="mt-4 flex items-center justify-between border-y border-[#EAE6DD] py-2.5 text-xs">
+            <span className="text-[#486581]">vs. 2027 US National Baseline</span>
             <span
-              className={`font-semibold tabular-nums ${
-                estimate.vsNationalPct <= 0 ? "text-[#7CE0B8]" : "text-[#F6C96E]"
+              className={`font-bold tabular-nums ${
+                estimate.vsNationalPct <= 0 ? "text-[#1B5E4A]" : "text-[#C84B17]"
               }`}
             >
               {estimate.vsNationalPct > 0
@@ -552,21 +611,21 @@ export function CalculatorEngine({ config, initialStateData }: CalculatorEngineP
 
           {/* Material vs Labor Split Bar */}
           <div className="mt-4">
-            <div className="mb-1.5 flex items-center justify-between text-[11px] text-[#D9E2EC]">
+            <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-[#334E68]">
               <span>Materials ({Math.round(estimate.effectiveMaterialPct * 100)}%)</span>
               <span>Labor ({Math.round(estimate.effectiveLaborPct * 100)}%)</span>
             </div>
-            <div className="flex h-2 w-full overflow-hidden rounded-xs bg-white/15">
+            <div className="flex h-2.5 w-full overflow-hidden rounded-xs bg-[#EAE6DD]">
               <div
-                className="bg-[#2D8A6B] transition-all duration-300"
+                className="bg-[#1B5E4A] transition-all duration-300"
                 style={{ width: `${Math.round(estimate.effectiveMaterialPct * 100)}%` }}
               />
               <div
-                className="bg-[#D4A039] transition-all duration-300"
+                className="bg-[#C84B17] transition-all duration-300"
                 style={{ width: `${Math.round(estimate.effectiveLaborPct * 100)}%` }}
               />
             </div>
-            <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#9FB3C8] tabular-nums">
+            <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#627D98] tabular-nums">
               <span>
                 {formatCurrency(estimate.materialShareLow)}–
                 {formatCurrency(estimate.materialShareHigh)}
@@ -582,15 +641,15 @@ export function CalculatorEngine({ config, initialStateData }: CalculatorEngineP
           </div>
 
           {/* Itemized Ledger Lines */}
-          <div className="mt-5 space-y-2.5 border-t border-white/15 pt-4 text-xs">
+          <div className="mt-5 space-y-2.5 border-t border-[#EAE6DD] pt-4 text-xs">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <span className="font-semibold text-white">{estimate.material.label}</span>
-                <span className="block text-[11px] text-[#9FB3C8]">
+                <span className="font-bold text-[#0F2537]">{estimate.material.label}</span>
+                <span className="block text-[11px] text-[#627D98]">
                   {size.toLocaleString()} {config.unitLabel} · {locationLabel}
                 </span>
               </div>
-              <span className="shrink-0 font-semibold text-white tabular-nums">
+              <span className="shrink-0 font-bold text-[#0F2537] tabular-nums">
                 {formatCurrency(estimate.baseLow)}–{formatCurrency(estimate.baseHigh)}
               </span>
             </div>
@@ -598,16 +657,16 @@ export function CalculatorEngine({ config, initialStateData }: CalculatorEngineP
             {estimate.addons.map((addon) => (
               <div key={addon.id} className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="text-[#D9E2EC]">{addon.label}</span>
-                  <span className="block text-[11px] text-[#9FB3C8]">{addon.formula}</span>
+                  <span className="text-[#334E68]">{addon.label}</span>
+                  <span className="block text-[11px] text-[#627D98]">{addon.formula}</span>
                 </div>
-                <span className="shrink-0 text-[#D9E2EC] tabular-nums">
+                <span className="shrink-0 font-medium text-[#334E68] tabular-nums">
                   {formatCurrency(addon.low)}–{formatCurrency(addon.high)}
                 </span>
               </div>
             ))}
 
-            <div className="flex items-center justify-between border-t border-white/15 pt-2.5 text-[#D9E2EC]">
+            <div className="flex items-center justify-between border-t border-[#EAE6DD] pt-2.5 text-[#334E68]">
               <span>Project Subtotal</span>
               <span className="font-semibold tabular-nums">
                 {formatCurrency(estimate.subtotalLow)}–{formatCurrency(estimate.subtotalHigh)}
@@ -615,7 +674,7 @@ export function CalculatorEngine({ config, initialStateData }: CalculatorEngineP
             </div>
 
             {contingencyPct > 0 && (
-              <div className="flex items-center justify-between text-[#F6C96E]">
+              <div className="flex items-center justify-between text-[#B45309]">
                 <span>Contingency Reserve (+{contingencyPct}%)</span>
                 <span className="font-semibold tabular-nums">
                   +{formatCurrency(estimate.contingencyLow)}–
@@ -624,20 +683,20 @@ export function CalculatorEngine({ config, initialStateData }: CalculatorEngineP
               </div>
             )}
 
-            <div className="flex items-center justify-between border-t border-[#D4A039]/50 pt-3 text-sm font-bold text-white">
+            <div className="flex items-center justify-between border-t border-[#0F2537]/20 pt-3 text-sm font-bold text-[#0F2537]">
               <span>Estimated Total</span>
-              <span className="font-serif text-base text-[#D4A039] tabular-nums">
+              <span className="font-serif text-base text-[#C84B17] tabular-nums">
                 {formatCurrency(estimate.totalLow)} – {formatCurrency(estimate.totalHigh)}
               </span>
             </div>
           </div>
 
           {/* DIY vs Pro Comparison Note */}
-          <div className="mt-4 border-l-2 border-[#2D8A6B] bg-white/5 px-3.5 py-2.5 text-xs text-[#D9E2EC]">
+          <div className="mt-4 border-l-2 border-[#1B5E4A] bg-[#F4F8F6] px-3.5 py-2.5 text-xs text-[#334E68]">
             {isDiy ? (
               <p>
                 Estimated DIY savings vs. pro installation:{" "}
-                <strong className="font-semibold text-white tabular-nums">
+                <strong className="font-bold text-[#1B5E4A] tabular-nums">
                   ~{formatCurrency(estimate.diySavingsMidpoint)}
                 </strong>{" "}
                 (Pro midpoint: {formatCurrency(estimate.proMidpoint)}).
@@ -645,7 +704,7 @@ export function CalculatorEngine({ config, initialStateData }: CalculatorEngineP
             ) : (
               <p>
                 DIY materials-only midpoint:{" "}
-                <strong className="font-semibold text-white tabular-nums">
+                <strong className="font-bold text-[#0F2537] tabular-nums">
                   ~{formatCurrency(estimate.diyMidpoint)}
                 </strong>{" "}
                 (potential labor savings: ~{formatCurrency(estimate.diySavingsMidpoint)}).
@@ -658,7 +717,7 @@ export function CalculatorEngine({ config, initialStateData }: CalculatorEngineP
             <button
               type="button"
               onClick={handleCopySummary}
-              className="inline-flex items-center justify-center rounded-xs border border-white/25 bg-white/5 px-3 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition-colors hover:bg-white/15"
+              className="inline-flex items-center justify-center rounded-xs border border-[#D8D3C8] bg-[#FAF8F5] px-3 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-[#0F2537] transition-colors hover:border-[#0F2537] hover:bg-white"
             >
               {copied ? "Copied Ledger" : "Copy Summary"}
             </button>
@@ -672,74 +731,82 @@ export function CalculatorEngine({ config, initialStateData }: CalculatorEngineP
           </div>
 
           {/* Calculator-to-Classifieds Bridge CTA */}
-          <div className="no-print mt-3 space-y-2 border-t border-white/15 pt-3">
+          <div className="no-print mt-3 space-y-2 border-t border-[#EAE6DD] pt-3">
             <button
               type="button"
               onClick={() => {
                 setRoutedPros(null);
                 setShowQuoteModal(true);
               }}
-              className="flex w-full items-center justify-center rounded-xs bg-white px-3.5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-[#111827] transition-colors hover:bg-[#FAF8F5]"
+              className="flex w-full items-center justify-center rounded-xs bg-[#0F2537] px-3.5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#1B5E4A]"
             >
               Send estimate to 3 local pros
             </button>
 
-            <Link
-              href={`/classifieds/post/?type=job_request&category=${encodeURIComponent(
-                config.slug
-              )}&state=${encodeURIComponent(
-                locationMode === "state" ? activeState.slug : "texas"
-              )}&size=${encodeURIComponent(
-                `${size.toLocaleString()} ${config.unitLabel}`
-              )}&material=${encodeURIComponent(
-                estimate.material.label
-              )}&location=${encodeURIComponent(locationLabel)}&low=${estimate.totalLow}&high=${
-                estimate.totalHigh
-              }`}
-              className="flex items-center justify-center rounded-xs border border-white/20 bg-white/5 px-3.5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-[#FAF8F5] transition-colors hover:border-[#C84B17] hover:bg-white/10"
-            >
-              Post estimate as local job ad
-            </Link>
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                href={`/classifieds/post/?type=job_request&category=${encodeURIComponent(
+                  config.slug
+                )}&state=${encodeURIComponent(
+                  locationMode === "state" ? activeState.slug : "texas"
+                )}&size=${encodeURIComponent(
+                  `${size.toLocaleString()} ${config.unitLabel}`
+                )}&material=${encodeURIComponent(
+                  estimate.material.label
+                )}&location=${encodeURIComponent(locationLabel)}&low=${estimate.totalLow}&high=${
+                  estimate.totalHigh
+                }`}
+                className="flex items-center justify-center rounded-xs border border-[#D8D3C8] bg-white px-2.5 py-2 text-[11px] font-bold text-[#0F2537] transition-colors hover:border-[#C84B17] hover:text-[#C84B17]"
+              >
+                Post Local Job Ad
+              </Link>
+              <Link
+                href="/compare-contractor-quotes/"
+                className="flex items-center justify-center rounded-xs border border-[#D8D3C8] bg-white px-2.5 py-2 text-[11px] font-bold text-[#0F2537] transition-colors hover:border-[#1B5E4A] hover:text-[#1B5E4A]"
+              >
+                Compare 3 Quotes
+              </Link>
+            </div>
 
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setShowBranding((v) => !v)}
-                className="rounded-xs border border-white/15 px-3 py-2 text-[11px] font-semibold text-[#D1D5DB] transition-colors hover:border-white/40 hover:text-white"
+                className="rounded-xs border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2 text-[11px] font-semibold text-[#486581] transition-colors hover:border-[#0F2537] hover:text-[#0F2537]"
               >
                 {showBranding ? "Hide Builder Info" : "Brand for Client"}
               </button>
               <button
                 type="button"
                 onClick={() => setShowEmbedModal(true)}
-                className="rounded-xs border border-white/15 px-3 py-2 text-[11px] font-semibold text-[#D1D5DB] transition-colors hover:border-white/40 hover:text-white"
+                className="rounded-xs border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2 text-[11px] font-semibold text-[#486581] transition-colors hover:border-[#0F2537] hover:text-[#0F2537]"
               >
                 Embed on Your Site
               </button>
             </div>
 
             {showBranding && (
-              <div className="space-y-2 border border-white/15 bg-white/5 p-3">
+              <div className="space-y-2 border border-[#E2DDD5] bg-[#FAF8F5] p-3">
                 <input
                   type="text"
                   value={builderCompany}
                   onChange={(e) => setBuilderCompany(e.target.value)}
                   placeholder="Builder / Company Name"
-                  className="w-full rounded-xs border border-white/20 bg-[#0F172A] px-2.5 py-1.5 text-xs text-white placeholder:text-[#9CA3AF] focus:border-[#C84B17] focus:outline-none"
+                  className="w-full rounded-xs border border-[#D8D3C8] bg-white px-2.5 py-1.5 text-xs text-[#0F2537] placeholder:text-[#9CA3AF] focus:border-[#C84B17] focus:outline-none"
                 />
                 <input
                   type="text"
                   value={builderContact}
                   onChange={(e) => setBuilderContact(e.target.value)}
                   placeholder="Phone or Website"
-                  className="w-full rounded-xs border border-white/20 bg-[#0F172A] px-2.5 py-1.5 text-xs text-white placeholder:text-[#9CA3AF] focus:border-[#C84B17] focus:outline-none"
+                  className="w-full rounded-xs border border-[#D8D3C8] bg-white px-2.5 py-1.5 text-xs text-[#0F2537] placeholder:text-[#9CA3AF] focus:border-[#C84B17] focus:outline-none"
                 />
                 <input
                   type="text"
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Prepared For (Client Name)"
-                  className="w-full rounded-xs border border-white/20 bg-[#0F172A] px-2.5 py-1.5 text-xs text-white placeholder:text-[#9CA3AF] focus:border-[#C84B17] focus:outline-none"
+                  className="w-full rounded-xs border border-[#D8D3C8] bg-white px-2.5 py-1.5 text-xs text-[#0F2537] placeholder:text-[#9CA3AF] focus:border-[#C84B17] focus:outline-none"
                 />
               </div>
             )}
