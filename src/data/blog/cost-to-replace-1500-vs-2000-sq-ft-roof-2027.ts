@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-30",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/feat-roofing.jpg",
+  coverImage: "/images/roof-1500-vs-2000.jpg",
   relatedCalculatorSlug: "roof-replacement-cost-calculator",
   answer:
     "In 2027, a 1,500 sq ft architectural shingle roof costs $6,900 to $12,575 installed with tear-off and permits, while a 2,000 sq ft roof runs $9,150 to $16,550 at the US baseline. Stepping up by 500 sq ft adds $2,250 to $3,975 for architectural asphalt, or $9,250 to $13,250 for standing seam metal.",
