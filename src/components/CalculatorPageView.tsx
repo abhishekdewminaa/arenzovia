@@ -469,7 +469,7 @@ export function CalculatorPageView({ config, stateData }: CalculatorPageViewProp
               href="/blog/"
               className="text-xs font-bold uppercase tracking-[0.08em] text-[#1B5E4A] hover:underline"
             >
-              View All 25 Guides →
+              View All {SEED_BLOG_POSTS.length} Guides →
             </Link>
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
