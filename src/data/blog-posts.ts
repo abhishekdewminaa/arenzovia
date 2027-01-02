@@ -30,6 +30,11 @@ import is15000RoofFair from "./blog/is-a-15000-roof-quote-fair-2027";
 import roofTearOffDecking from "./blog/roof-tear-off-and-plywood-decking-replacement-cost-2027";
 import standingSeamCost from "./blog/standing-seam-metal-roof-cost-2027";
 import roofUnderlaymentCost from "./blog/roof-underlayment-replacement-cost-2027";
+import replace10Windows from "./blog/cost-to-replace-10-windows-in-2027";
+import vinylVsFiberglassWindows from "./blog/vinyl-vs-fiberglass-vs-wood-replacement-windows-cost-2027";
+import windowStylesCost from "./blog/double-hung-vs-casement-vs-bay-window-cost-2027";
+import ac2000SqFtCost from "./blog/ac-replacement-cost-for-2000-sq-ft-house-2027";
+import is12000HvacFair from "./blog/is-a-12000-hvac-quote-fair-2027";
 
 export const SEED_BLOG_POSTS: BlogPost[] = [
   roofCost2027,
@@ -62,6 +67,11 @@ export const SEED_BLOG_POSTS: BlogPost[] = [
   roofTearOffDecking,
   standingSeamCost,
   roofUnderlaymentCost,
+  replace10Windows,
+  vinylVsFiberglassWindows,
+  windowStylesCost,
+  ac2000SqFtCost,
+  is12000HvacFair,
 ];
 
 export function getSeedBlogPostBySlug(slug: string): BlogPost | undefined {
