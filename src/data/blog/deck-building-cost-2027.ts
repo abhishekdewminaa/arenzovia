@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/deck-building-cost-2027.jpg",
   relatedCalculatorSlug: "deck-building-cost-calculator",
   answer:
     "Building a standard 200 to 400 square foot deck in the US costs $4,000 to $20,000 in 2027, averaging $22 to $55 per square foot installed. Pressure-treated wood runs $18 to $35 per square foot, cedar runs $26 to $48, and composite runs $34 to $62, before railings, stairs, permits, and regional labor adjustments.",

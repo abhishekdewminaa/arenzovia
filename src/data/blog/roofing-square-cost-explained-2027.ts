@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/feat-roofing.jpg",
+  coverImage: "/images/blog/roofing-square-cost-explained-2027.jpg",
   relatedCalculatorSlug: "roof-replacement-cost-calculator",
   answer:
     "A roofing square equals 100 square feet of roof surface area. In 2027, US homeowners pay $411 to $595 per square installed for architectural asphalt shingles before tear-off and permits, or $343 to $465 for 3-tab shingles. Metal ranges from $603 to $2,450 per square, while natural slate runs $2,349 to $3,177 per square.",

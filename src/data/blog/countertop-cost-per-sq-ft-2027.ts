@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "9 min read",
-  coverImage: "/images/feat-kitchen.jpg",
+  coverImage: "/images/blog/countertop-cost-per-sq-ft-2027.jpg",
   relatedCalculatorSlug: "kitchen-remodel-cost-calculator",
   answer:
     "In 2027, installed US kitchen countertops cost $35 to $65 per sq ft for laminate, $55 to $100 for butcher block, and $80 to $160 for quartz or granite, while soapstone and marble run $100 to $200+. For an average 40 sq ft kitchen, expect $2,500 to $8,500 total including fabrication, sink cutouts, and tear-out.",

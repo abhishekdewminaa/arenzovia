@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/home-remodeling-permit-costs-guide-2027.jpg",
   relatedCalculatorSlug: "basement-finishing-cost-calculator",
   answer:
     "Home remodeling permits in the US typically cost 1% to 5% of total project value, or $100 to $2,500+ in flat municipal fees. Simple replacements like a roof, fence, or HVAC unit usually run $100 to $600, while structural projects such as kitchens, decks, and basement finishes range from $500 to $2,500 depending on your city.",

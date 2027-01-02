@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-30",
   updatedAt: "2026-12-27",
   readTime: "9 min read",
-  coverImage: "/images/feat-roofing.jpg",
+  coverImage: "/images/blog/standing-seam-metal-roof-cost-2027.jpg",
   relatedCalculatorSlug: "roof-replacement-cost-calculator",
   answer:
     "In 2027, a standing seam metal roof costs $18.11 to $24.50 per sq ft installed before tear-off and permits, or $37,150 to $53,650 all-in for a 2,000 sq ft roof. While roughly triple the cost of exposed-fastener corrugated metal ($6.03 to $8.15 per sq ft), concealed clips deliver a 50+ year, low-maintenance lifespan.",

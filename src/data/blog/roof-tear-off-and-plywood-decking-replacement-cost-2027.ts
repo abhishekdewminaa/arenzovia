@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-30",
   updatedAt: "2026-12-27",
   readTime: "9 min read",
-  coverImage: "/images/feat-roofing.jpg",
+  coverImage: "/images/blog/roof-tear-off-and-plywood-decking-replacement-cost-2027.jpg",
   relatedCalculatorSlug: "roof-replacement-cost-calculator",
   answer:
     "In 2027, US roof tear-off and disposal costs $0.39 to $2.00 per square foot ($780 to $4,000 for a 2,000 sq ft roof), depending on whether crews strip one or two shingle layers. Replacing rotted roof decking adds $70 to $110 per 4x8 sheet installed ($2.20 to $3.45 per sq ft) for OSB or CDX plywood.",

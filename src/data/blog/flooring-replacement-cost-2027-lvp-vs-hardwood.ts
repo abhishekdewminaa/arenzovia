@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/flooring-replacement-cost-2027-lvp-vs-hardwood.jpg",
   relatedCalculatorSlug: "flooring-replacement-cost-calculator",
   answer:
     "In 2027, US flooring replacement costs $3,000 to $25,000 (averaging around $10,000), or $5 to $14 per sq ft installed. Luxury vinyl plank (LVP) runs $5.00 to $10.50 per sq ft, engineered hardwood runs $8.00 to $15.00, solid hardwood costs $10.00 to $19.00, and porcelain tile runs $10.00 to $20.00 before tear-out and subfloor prep.",

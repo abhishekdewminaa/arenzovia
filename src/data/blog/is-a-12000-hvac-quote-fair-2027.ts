@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2027-01-02",
   updatedAt: "2027-01-02",
   readTime: "9 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/is-a-12000-hvac-quote-fair-2027.jpg",
   relatedCalculatorSlug: "hvac-replacement-cost-calculator",
   answer:
     "Yes, a $12,000 HVAC quote is fair in 2027 for a 3-ton or 3.5-ton central AC and gas furnace combo ($7,000 to $15,000) or ducted heat pump ($5,000 to $15,000). For central AC only ($3,500 to $9,000), $12,000 is overpriced, while on a 5-ton system ($16,000 to $24,000), it likely omits key scope.",

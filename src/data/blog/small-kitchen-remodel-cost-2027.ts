@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/feat-kitchen.jpg",
+  coverImage: "/images/blog/small-kitchen-remodel-cost-2027.jpg",
   relatedCalculatorSlug: "kitchen-remodel-cost-calculator",
   answer:
     "In 2027, a 10x10 (100 sq ft) small kitchen remodel typically costs $12,000 to $36,000 for a same-layout renovation, with most mid-range projects landing around $22,000 to $26,000. A budget cosmetic update runs $4,000 to $15,000, while an upscale remodel with custom cabinetry or wall removal climbs to $30,000 to $85,000.",

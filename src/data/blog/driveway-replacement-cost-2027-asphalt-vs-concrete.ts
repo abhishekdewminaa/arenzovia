@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/driveway-replacement-cost-2027-asphalt-vs-concrete.jpg",
   relatedCalculatorSlug: "driveway-replacement-cost-calculator",
   answer:
     "In 2027, US driveway replacement averages $6 to $16 per square foot installed, or $3,600 to $12,000 for a standard 600-square-foot two-car driveway. Gravel runs $2.00 to $4.50 per sq ft, hot-mix asphalt costs $4.50 to $9.00, poured concrete runs $7.50 to $13.50, stamped concrete costs $12.00 to $21.00, and interlocking pavers run $15.00 to $30.00.",

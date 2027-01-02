@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/ductless-mini-split-cost-2027.jpg",
   relatedCalculatorSlug: "hvac-replacement-cost-calculator",
   answer:
     "In 2027, a professionally installed single-zone ductless mini-split costs $2,000 to $5,000 for one room, garage, or addition. A multi-zone mini-split system with 2 to 4 indoor air heads runs $5,000 to $20,000 depending on BTU capacity, cold-climate inverter ratings, line-set lengths, electrical 240V circuit work, and local labor rates.",

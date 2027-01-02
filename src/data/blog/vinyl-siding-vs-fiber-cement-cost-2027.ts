@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/vinyl-siding-vs-fiber-cement-cost-2027.jpg",
   relatedCalculatorSlug: "siding-replacement-cost-calculator",
   answer:
     "In 2027, standard vinyl siding costs $4.50 to $8.50 per sq ft installed ($11,150 to $22,500 for a 2,000 sq ft wall area with tear-off and permits), while fiber cement (Hardie) runs $8.50 to $14.50 per sq ft ($19,150 to $34,500). Insulated vinyl adds ~$2.00 per sq ft, and engineered wood averages $6.50 to $11.50.",

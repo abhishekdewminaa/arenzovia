@@ -10,7 +10,7 @@ const post: BlogPost = {
   publishedAt: "2027-01-02",
   updatedAt: "2027-01-02",
   readTime: "9 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/cost-to-replace-10-windows-in-2027.jpg",
   relatedCalculatorSlug: "window-replacement-cost-calculator",
   answer:
     "Replacing 10 windows in 2027 costs $5,500 to $14,000 installed for most US homes, with a national midpoint near $8,500. Standard vinyl double-hung windows run $4,500 to $8,500, thermally broken aluminum costs $5,500 to $10,500, fiberglass runs $7,500 to $13,500, and wood-clad frames cost $9,000 to $16,500 before disposal, permits, or regional multipliers.",

@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/water-heater-replacement-cost-2027.jpg",
   relatedCalculatorSlug: "water-heater-replacement-cost-calculator",
   answer:
     "In 2027, US water heater replacement costs $1,400 to $4,800 for most homes, averaging around $2,200 installed. A 50-gallon electric tank runs $1,100 to $2,200, a natural gas tank costs $1,400 to $2,800, a hybrid heat pump runs $2,400 to $4,500, and a condensing tankless gas system costs $2,800 to $5,800 before venting or gas-line upgrades.",

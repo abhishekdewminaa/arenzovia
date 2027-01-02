@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-30",
   updatedAt: "2026-12-27",
   readTime: "9 min read",
-  coverImage: "/images/feat-roofing.jpg",
+  coverImage: "/images/blog/is-a-15000-roof-quote-fair-2027.jpg",
   relatedCalculatorSlug: "roof-replacement-cost-calculator",
   answer:
     "Yes, a $15,000 roof replacement quote is fair in 2027 for a 2,000 to 2,400 sq ft architectural shingle roof, which averages $9,150 to $19,730 nationwide with tear-off and permits. On a 1,200 sq ft roof ($5,550 to $10,190), $15,000 is overpriced, while on a 3,000 sq ft roof ($13,650 to $24,500), it looks suspiciously low.",

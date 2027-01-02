@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "9 min read",
-  coverImage: "/images/feat-kitchen.jpg",
+  coverImage: "/images/blog/cabinet-refacing-vs-replacement-cost-2027.jpg",
   relatedCalculatorSlug: "kitchen-remodel-cost-calculator",
   answer:
     "In 2027, professional cabinet painting costs $3,000 to $7,000, cabinet refacing runs $7,000 to $15,000, and full cabinet replacement ranges from $10,000 to $35,000+ installed for stock through custom tiers. Refacing saves roughly 30% to 50% compared to semi-custom replacement when your existing cabinet boxes are structurally sound and your kitchen layout works well.",

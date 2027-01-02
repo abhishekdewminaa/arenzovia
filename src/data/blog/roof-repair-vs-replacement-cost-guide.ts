@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/feat-roofing.jpg",
+  coverImage: "/images/blog/roof-repair-vs-replacement-cost-guide.jpg",
   relatedCalculatorSlug: "roof-replacement-cost-calculator",
   answer:
     "In 2027, minor US roof repairs cost $350 to $1,500, partial reroofs run $1,800 to $5,500, and full replacements range from $6,000 to $30,000 (averaging about $14,500 for a 2,000 sq ft roof). Repair makes sense for isolated leaks on roofs under 15 years old; replace when damage exceeds 30% or asphalt shingles pass 18 to 20 years.",

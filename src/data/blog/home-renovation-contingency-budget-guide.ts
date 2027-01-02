@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/home-renovation-contingency-budget-guide.jpg",
   relatedCalculatorSlug: "basement-finishing-cost-calculator",
   answer:
     "Plan to set aside 10% to 25% of your total renovation cost as a contingency reserve. On a $35,000 basement finishing project, that equals $3,500 to $8,750. Newer homes and cosmetic updates usually need 10% to 15%, while homes built before 1980 or projects opening walls and concrete slabs should budget 20% to 25%.",

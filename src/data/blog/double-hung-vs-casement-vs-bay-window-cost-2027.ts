@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2027-01-02",
   updatedAt: "2027-01-02",
   readTime: "9 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/double-hung-vs-casement-vs-bay-window-cost-2027.jpg",
   relatedCalculatorSlug: "window-replacement-cost-calculator",
   answer:
     "In 2027, vinyl double-hung windows average $450 to $850 installed, crank-out casement windows run $550 to $1,100 (15% to 30% more), and multi-panel bay or bow windows cost $2,200 to $6,500+ installed. Frame material, bedroom egress sizing, and structural header or roof tie-in work on bay windows account for most price differences.",

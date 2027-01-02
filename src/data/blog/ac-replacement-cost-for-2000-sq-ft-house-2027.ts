@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2027-01-02",
   updatedAt: "2027-01-02",
   readTime: "9 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/ac-replacement-cost-for-2000-sq-ft-house-2027.jpg",
   relatedCalculatorSlug: "hvac-replacement-cost-calculator",
   answer:
     "In 2027, replacing the AC in a 2,000 sq ft house costs $3,500 to $9,000 for central AC alone (typically $4,500 to $7,800 for a mid-range 3-ton or 3.5-ton unit), $7,000 to $15,000 for a matched AC and gas furnace combo, or $5,000 to $15,000 for a ducted heat pump before major ductwork repairs.",

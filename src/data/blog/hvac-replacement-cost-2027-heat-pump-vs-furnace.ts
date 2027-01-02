@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/hvac-replacement-cost-2027-heat-pump-vs-furnace.jpg",
   relatedCalculatorSlug: "hvac-replacement-cost-calculator",
   answer:
     "In 2027, a full central AC and gas furnace combo costs $7,000 to $15,000 installed (averaging around $11,000), while a ducted heat pump runs $5,000 to $15,000. Replacing only a gas furnace costs $2,500 to $8,000, central AC alone runs $3,500 to $9,000, and ductless mini-splits range from $2,000 for a single zone up to $20,000 for multi-zone whole-home coverage.",

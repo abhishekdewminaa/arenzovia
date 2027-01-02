@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/feat-bathroom.jpg",
+  coverImage: "/images/blog/walk-in-shower-conversion-cost-2027.jpg",
   relatedCalculatorSlug: "bathroom-remodel-cost-calculator",
   answer:
     "In 2027, a US tub-to-shower conversion costs $3,500 to $7,500 for a prefab acrylic insert, $7,500 to $14,000 for a custom tiled walk-in shower with frameless glass, and $12,000 to $22,000 or more for a curbless barrier-free build. Rolling the conversion into a full same-layout bathroom renovation averages $18,000 ($8,000 to $35,000).",

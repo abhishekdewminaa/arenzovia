@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/feat-roofing.jpg",
+  coverImage: "/images/blog/metal-roof-vs-asphalt-shingles-cost-2027.jpg",
   relatedCalculatorSlug: "roof-replacement-cost-calculator",
   answer:
     "In 2027, architectural asphalt shingles cost $4.11 to $5.95 per sq ft installed ($8,220 to $11,900 for 2,000 sq ft before tear-off), while corrugated metal runs $6.03 to $8.15 per sq ft and standing seam metal costs $18.11 to $24.50 per sq ft. Over 50 years, corrugated metal often beats asphalt after accounting for a second shingle replacement.",

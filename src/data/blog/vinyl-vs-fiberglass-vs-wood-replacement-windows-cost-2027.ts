@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2027-01-02",
   updatedAt: "2027-01-02",
   readTime: "9 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/vinyl-vs-fiberglass-vs-wood-replacement-windows-cost-2027.jpg",
   relatedCalculatorSlug: "window-replacement-cost-calculator",
   answer:
     "In 2027, US replacement windows cost $450 to $850 per window installed for vinyl ($5,650 to $10,850 for 12 with permits and disposal), $750 to $1,350 for fiberglass ($9,250 to $16,850 for 12), and $900 to $1,650 for wood-clad ($11,050 to $20,450 for 12). Vinyl wins on upfront price, while fiberglass leads in 35-to-50-year durability.",

@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-30",
   updatedAt: "2026-12-27",
   readTime: "9 min read",
-  coverImage: "/images/feat-roofing.jpg",
+  coverImage: "/images/blog/roof-underlayment-replacement-cost-2027.jpg",
   relatedCalculatorSlug: "roof-replacement-cost-calculator",
   answer:
     "In 2027, replacing synthetic roof underlayment during a reroof costs $1.50 to $2.10 per sq ft ($3,000 to $4,200 for 2,000 sq ft). On tile roofs in Arizona, Florida, and California, a standalone lift-and-relay runs $3.50 to $6.50 per sq ft ($7,000 to $13,000), saving thousands over an $18,000 to $30,000 full tile replacement.",

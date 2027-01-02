@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-24",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/feat-fence.jpg",
+  coverImage: "/images/blog/diy-vs-hiring-a-pro-where-us-homeowners-actually-save.jpg",
   relatedCalculatorSlug: "interior-painting-cost-calculator",
   answer:
     "US homeowners save the most by DIYing high-labor, low-risk projects like interior painting (saving $4,500 to $8,500 on a 2,000 sq ft home, or 70% to 78%), click-lock LVP flooring, and basic wood fencing. Hiring licensed pros is smarter for HVAC ($7,000 to $15,000), steep roofing, and structural or electrical work where permits and warranties are at stake.",

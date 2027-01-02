@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/what-size-ac-unit-do-i-need-tonnage-guide.jpg",
   relatedCalculatorSlug: "hvac-replacement-cost-calculator",
   answer:
     "Most US homes need roughly 1 ton of cooling per 600 square feet, meaning a 1,800 to 2,000 sq ft home typically uses a 3-ton or 3.5-ton AC unit. In 2027, central AC alone costs $3,500 to $9,000 installed, while a matched AC and furnace combo runs $7,000 to $15,000 (about $3,200 to $4,800 per ton).",

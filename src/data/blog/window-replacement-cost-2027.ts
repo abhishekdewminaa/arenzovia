@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "8 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/window-replacement-cost-2027.jpg",
   relatedCalculatorSlug: "window-replacement-cost-calculator",
   answer:
     "In 2027, US window replacement averages $550 to $1,250 per window installed, or $5,500 to $14,000 for a typical 10-window project (national midpoint around $8,500). Standard vinyl double-hung windows run $450 to $850 each, thermally broken aluminum costs $550 to $1,050, fiberglass runs $750 to $1,350, and wood-clad units reach $900 to $1,650 per window.",

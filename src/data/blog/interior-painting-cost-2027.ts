@@ -9,7 +9,7 @@ const post: BlogPost = {
   publishedAt: "2026-12-27",
   updatedAt: "2026-12-27",
   readTime: "9 min read",
-  coverImage: "/images/hero-renovation.jpg",
+  coverImage: "/images/blog/interior-painting-cost-2027.jpg",
   relatedCalculatorSlug: "interior-painting-cost-calculator",
   answer:
     "In 2027, professionally painting a house interior costs $2.00 to $6.75 per livable floor square foot, or $4,000 to $13,500 for a 2,000 sq ft US home. Walls only run $4,000 to $7,500, walls and ceilings run $6,000 to $10,000, and adding trim pushes totals to $9,000 to $13,500. DIY materials average $1,200 to $2,500.",
